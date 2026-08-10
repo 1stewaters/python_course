@@ -1,0 +1,333 @@
+PYTHON TKINTER COURSE DEVELOPMENT SESSION LOG
+Timestamp: 2026-08-06 12:23:09 MDT (UTC-06:00)
+Version: 1.0
+Thread title: Add Tkinter course version
+Referenced conversation: Python course options
+Referenced conversation ID: 6a74b241-2eb4-83e8-aa5a-cabd3666fa23
+
+======================================================================
+PURPOSE
+======================================================================
+
+This is a plain-text backup and continuity record for the Python
+beginner course and its separate Tkinter version.
+
+This course teaches both Python and Tkinter. All source code must
+therefore contain thorough, beginner-friendly comments explaining
+each meaningful step.
+
+======================================================================
+ORIGINAL COMMAND-LINE COURSE
+======================================================================
+
+Confirmed original folder:
+
+D:\OneDrive\VScodePython\python_course
+
+Confirmed original files:
+
+main.py
+lesson_print.py
+lesson_variables.py
+lesson_datatypes.py
+lesson_conditionals.py
+
+The command-line course must remain unchanged.
+
+Launch command:
+
+cd /d D:\OneDrive\VScodePython\python_course
+python main.py
+
+======================================================================
+SEPARATE TKINTER COURSE
+======================================================================
+
+Tkinter folder:
+
+D:\OneDrive\VScodePython\python_course\tkinter
+
+Required files:
+
+main_tkinter.py
+lesson_print_tkinter.py
+lesson_variables_tkinter.py
+
+Folder structure:
+
+D:\OneDrive\VScodePython\python_course
+|
+|-- main.py
+|-- lesson_print.py
+|-- lesson_variables.py
+|-- lesson_datatypes.py
+|-- lesson_conditionals.py
+|
+`-- tkinter
+    |-- main_tkinter.py
+    |-- lesson_print_tkinter.py
+    `-- lesson_variables_tkinter.py
+
+Tkinter launch command:
+
+cd /d D:\OneDrive\VScodePython\python_course\tkinter
+python main_tkinter.py
+
+The user confirmed that the tkinter folder was created.
+
+======================================================================
+CHRONOLOGICAL SESSION RECORD
+======================================================================
+
+1. The original Python beginner course used a command-line menu and
+   separate lesson modules.
+
+2. The command-line main.py imports:
+
+   lesson_print
+   lesson_variables
+   lesson_datatypes
+   lesson_conditionals
+
+3. The user requested graphical Tkinter versions of the main menu and
+   the first two lessons.
+
+4. The Tkinter files were initially proposed in the main course folder.
+   The user requested a tkinter subfolder to keep the graphical version
+   separate.
+
+5. The following folder was created:
+
+   D:\OneDrive\VScodePython\python_course\tkinter
+
+6. Three graphical files were planned:
+
+   main_tkinter.py
+   lesson_print_tkinter.py
+   lesson_variables_tkinter.py
+
+7. A continuity problem occurred when the assistant referred to
+   previously supplied code without reproducing it.
+
+8. The assistant recovered and displayed all three proposed files.
+
+9. The user requested main_tkinter.py with beginner-friendly comments
+   explaining every step.
+
+10. Running the first main_tkinter.py produced:
+
+    ModuleNotFoundError: No module named 'lesson_print_tkinter'
+
+11. The cause was that main_tkinter.py imported both lesson modules
+    during startup, but lesson_print_tkinter.py did not yet exist in
+    the tkinter folder.
+
+12. The user correctly explained that the main program should display
+    its menu first and should not load a lesson unless the student
+    selects one.
+
+13. main_tkinter.py was redesigned to use lazy imports:
+
+    - The menu opens without importing either lesson.
+    - open_lesson_one() imports lesson_print_tkinter only after the
+      Lesson 1 button is selected.
+    - open_lesson_two() imports lesson_variables_tkinter only after the
+      Lesson 2 button is selected.
+    - Missing lesson files produce a graphical messagebox.
+    - The error handler checks error.name so it does not hide an
+      unrelated missing dependency inside a lesson.
+
+14. The user copied the corrected main_tkinter.py into VS Code and
+    confirmed that the main menu works as expected.
+
+15. Work then moved to lesson_print_tkinter.py.
+
+16. The assistant incorrectly implied it had saved a file directly to
+    the user's D: drive.
+
+17. Correction: the assistant displayed copyable source code but did
+    not directly save it into D:\OneDrive. Files created by Codex are
+    saved in its outputs folder unless the user copies them elsewhere.
+
+18. The user found lesson_print.cpython-314.pyc and was concerned that
+    using it would break the course.
+
+19. Clarification:
+
+    lesson_print.py
+        Editable original command-line source.
+
+    lesson_print_tkinter.py
+        New editable graphical lesson source.
+
+    lesson_print.cpython-314.pyc
+        Automatically generated compiled bytecode.
+
+20. A .pyc file must not be copied, renamed, or edited as source.
+    Python manages the __pycache__ folder automatically.
+
+21. The original editable source was confirmed at:
+
+    D:\OneDrive\VScodePython\python_course\lesson_print.py
+
+22. Commands supplied to open or display the original source:
+
+    code "D:\OneDrive\VScodePython\python_course\lesson_print.py"
+
+    type "D:\OneDrive\VScodePython\python_course\lesson_print.py"
+
+23. The current task is to inspect and modify the Tkinter version of
+    Lesson 1 while retaining thorough teaching comments.
+
+======================================================================
+CURRENT APPROVED MAIN_TKINTER.PY BEHAVIOR
+======================================================================
+
+The user saved and tested main_tkinter.py successfully.
+
+It must retain these behaviors:
+
+1. Import tkinter as tk.
+2. Import ttk and messagebox.
+3. Do not import either lesson at the top of the file.
+4. Build a 900x650 window with a minimum size of 700x500.
+5. Use one shared content_frame for menus and lessons.
+6. Display buttons for Lesson 1, Lesson 2, and Exit.
+7. open_lesson_one() lazily imports lesson_print_tkinter.
+8. open_lesson_two() lazily imports lesson_variables_tkinter.
+9. Missing lesson files produce a graphical error message.
+10. Lesson modules receive content_frame and show_menu.
+11. Every meaningful Python and Tkinter step is explained.
+
+======================================================================
+CURRENT LESSON_PRINT_TKINTER.PY DESIGN
+======================================================================
+
+Proposed imports:
+
+import tkinter as tk
+from tkinter import ttk
+from tkinter.scrolledtext import ScrolledText
+
+Proposed definitions:
+
+LESSON_TEXT
+clear_frame(parent)
+show_lesson(parent, return_to_menu)
+
+Required behavior:
+
+1. Do not create a second Tk root window.
+2. Display inside the frame supplied by main_tkinter.py.
+3. Clear the main menu before displaying the lesson.
+4. Display the title "LESSON 1 — print() FUNCTION".
+5. Display lesson material in a scrollable text area.
+6. Use a monospaced font so code examples align.
+7. Make the displayed lesson read-only.
+8. Provide a Return to Main Menu button.
+9. Thoroughly comment every meaningful step.
+
+Proposed Lesson 1 subjects:
+
+- What a function is
+- What print() does
+- Printing "Hello, world!"
+- Printing strings
+- Single and double quotation marks
+- Printing numbers and arithmetic results
+- The difference between 25 and "25"
+- Escape characters
+- Newline escape sequence: \n
+- Tab escape sequence: \t
+- Five student exercises
+
+Important implementation detail:
+
+LESSON_TEXT should use a raw triple-quoted string:
+
+LESSON_TEXT = r"""
+...
+"""
+
+The raw-string prefix keeps \n and \t visible as teaching examples
+instead of converting them into actual newline and tab characters.
+
+======================================================================
+CURRENT LESSON_VARIABLES_TKINTER.PY DESIGN
+======================================================================
+
+Proposed imports:
+
+import tkinter as tk
+from tkinter import ttk
+from tkinter.scrolledtext import ScrolledText
+
+Proposed definitions:
+
+LESSON_TEXT
+clear_frame(parent)
+show_lesson(parent, return_to_menu)
+
+Proposed Lesson 2 subjects:
+
+- What a variable is
+- Assigning values
+- Why variables are useful
+- Reassignment
+- Variable naming rules
+- Strings, integers, floats, and booleans
+- Five exercises
+- x = 5 followed by x = x + 3 produces 8
+
+This lesson has not yet been tested in the current continuation.
+
+======================================================================
+FILE-NAMING RULES
+======================================================================
+
+Use these exact filenames:
+
+main_tkinter.py
+lesson_print_tkinter.py
+lesson_variables_tkinter.py
+
+Do not create a file named tkinter.py. It could interfere with
+Python's built-in tkinter package.
+
+Ensure that Windows has not saved a source file as .py.txt.
+
+Do not treat files inside __pycache__ as editable source.
+
+======================================================================
+USER REQUIREMENTS TO CARRY FORWARD
+======================================================================
+
+1. Preserve the original command-line course.
+2. Keep the graphical course in its tkinter folder.
+3. Display the main menu before importing or displaying a lesson.
+4. Run a lesson only after the student selects it.
+5. Teach both Python and Tkinter.
+6. Comment every meaningful step in beginner-friendly language.
+7. Provide complete copyable code.
+8. Do not merely refer to code from an earlier message.
+9. Clearly distinguish between displayed code, generated deliverables,
+   and files actually saved by the user on D:.
+10. The user will perform quality control on all output.
+11. Maintain timestamped and versioned plain-text backups.
+
+======================================================================
+NEXT ACTION
+======================================================================
+
+Continue with lesson_print_tkinter.py.
+
+Use the original editable lesson_print.py as the authoritative source
+if the user provides it. Do not use lesson_print.cpython-314.pyc.
+
+Modify Lesson 1 for Tkinter, comment every meaningful step, test its
+interaction with the working lazy-import menu, and create a new
+versioned log after material changes are approved.
+
+======================================================================
+END OF SESSION LOG VERSION 1.0
+======================================================================
