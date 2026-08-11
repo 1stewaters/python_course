@@ -22,18 +22,23 @@ while True:
 
     if choice == "1":
         lesson_print.run_lesson()
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "2":
         lesson_variables.run_lesson()
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "3":
         lesson_datatypes.run_lesson()
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "4":
         lesson_conditionals.run_lesson()
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "5":
         lesson_loops.run_lesson()
+        input("\nPress Enter to return to the main menu...")
 
     elif choice == "6":
         print("Exiting program. Goodbye!")

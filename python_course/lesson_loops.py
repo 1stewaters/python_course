@@ -4,7 +4,7 @@
 #  Description:
 #      This lesson teaches students how to use loops in Python.
 #      Topics include: for loops, while loops, break, continue,
-#      and a small mini‑project at the end.
+#      loop control summary, and two mini‑projects.
 # ============================================================
 
 import random
@@ -66,7 +66,6 @@ def run_lesson():
 
     print("A while loop repeats as long as a condition is true.\n")
 
-    # Example: Counting with a while loop
     count = 0
     print("Example: Counting with a while loop:")
     while count < 5:
@@ -80,7 +79,6 @@ def run_lesson():
     # ------------------------------------------------------------
     print("3. LOOP CONTROL\n")
 
-    # break example
     print("Example: break stops the loop early:")
     for i in range(1, 10):
         if i == 5:
@@ -90,14 +88,61 @@ def run_lesson():
 
     print("\n")
 
-    # continue example
     print("Example: continue skips an iteration:")
     for i in range(1, 10):
         if i % 2 == 0:
-            continue  # skip even numbers
+            continue
         print("Odd number:", i)
 
     print("\n")
+
+    # ------------------------------------------------------------
+    # LOOP CONTROL SUMMARY — What, When, Where, Why
+    # ------------------------------------------------------------
+    print("LOOP CONTROL SUMMARY\n")
+
+    print("Loop control statements let you change how a loop behaves.")
+    print("They make loops flexible, efficient, and responsive.\n")
+
+    print("WHAT:")
+    print("• break    → stops the loop immediately")
+    print("• continue → skips the current iteration\n")
+
+    print("WHEN:")
+    print("• Use break when you found what you need and want to stop early")
+    print("• Use continue when you want to ignore certain items but keep looping\n")
+
+    print("WHERE:")
+    print("• Loop control always appears INSIDE a loop")
+    print("• It is always triggered by a condition (an if‑statement)\n")
+
+    print("WHY:")
+    print("• Makes loops smarter and more efficient")
+    print("• Avoids unnecessary work")
+    print("• Helps filter data, validate input, and control flow\n")
+
+    print("Example uses:")
+    print("• Stop searching when a match is found (break)")
+    print("• Skip invalid or unwanted data (continue)")
+    print("• Exit infinite loops safely (break)\n")
+
+    # ------------------------------------------------------------
+    # MINI‑PROJECT: Find the First Even Number
+    # ------------------------------------------------------------
+    print("MINI‑PROJECT: Find the First Even Number\n")
+
+    numbers = [3, 7, 9, 11, 14, 21, 33]
+    print("Numbers:", numbers)
+    print("Searching for the first even number...\n")
+
+    for num in numbers:
+        if num % 2 != 0:
+            print(f"{num} is odd — skipping it.")
+            continue
+        print(f"{num} is even — stopping the search.")
+        break
+
+    print("\nMini‑project complete!\n")
 
     # ------------------------------------------------------------
     # 4. MINI‑PROJECT: Number Guessing Game
