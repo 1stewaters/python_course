@@ -1,3 +1,7 @@
+from settings import (
+    header, subheader, prompt, success, error, example
+)
+
 import lesson_print
 import lesson_variables
 import lesson_datatypes
